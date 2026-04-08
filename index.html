@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>María Eugenia Escobar — Senior Data Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=JetBrains+Mono:wght@300;400;500&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#09090e;--s1:#0f1018;--s2:#161721;--b1:#1e1f2e;--b2:#2a2b3d;
+  --accent:#3ecfb2;--accent-dim:rgba(62,207,178,0.12);
+  --purple:#8b7cf6;--purple-dim:rgba(139,124,246,0.12);
+  --amber:#e8a44a;--text:#dde0ef;--muted:#6e718a;--dim:#393c54;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Lora',Georgia,serif;font-size:17px;line-height:1.7;overflow-x:hidden;}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--b2);border-radius:2px;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:999;padding:18px 52px;display:flex;justify-content:space-between;align-items:center;background:rgba(9,9,14,0.93);backdrop-filter:blur(16px);border-bottom:1px solid var(--b1);}
+.nav-logo{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent);letter-spacing:0.06em;text-decoration:none;}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);text-decoration:none;letter-spacing:0.1em;text-transform:uppercase;transition:color .2s;}
+.nav-links a:hover{color:var(--accent);}
+
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:140px 52px 80px;position:relative;overflow:hidden;}
+.hero-grid{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,0.025) 1px,transparent 1px);background-size:36px 36px;pointer-events:none;z-index:0;}
+.hero-glow{position:absolute;top:-150px;right:-100px;width:700px;height:700px;background:radial-gradient(circle,rgba(62,207,178,0.05) 0%,transparent 65%);pointer-events:none;z-index:0;}
+.hero-glow2{position:absolute;bottom:-200px;left:-100px;width:600px;height:600px;background:radial-gradient(circle,rgba(139,124,246,0.04) 0%,transparent 65%);pointer-events:none;z-index:0;}
+.hero-content{position:relative;z-index:1;max-width:900px;}
+.hero-eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:0.22em;text-transform:uppercase;margin-bottom:20px;opacity:0;animation:fadeup .7s .1s forwards;}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(52px,8vw,120px);font-weight:300;line-height:.93;letter-spacing:-.025em;margin-bottom:28px;opacity:0;animation:fadeup .8s .3s forwards;}
+.hero h1 em{font-style:italic;color:var(--accent);}
+.hero-bio{font-size:17px;color:var(--muted);line-height:1.75;max-width:500px;margin-bottom:44px;opacity:0;animation:fadeup .8s .5s forwards;}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;opacity:0;animation:fadeup .8s .7s forwards;}
+.tag{font-family:'JetBrains Mono',monospace;font-size:10px;padding:5px 12px;border:1px solid var(--b2);border-radius:2px;color:var(--dim);letter-spacing:.07em;transition:all .2s;cursor:default;}
+.tag:hover{border-color:var(--accent);color:var(--accent);}
+.hero-scroll{position:absolute;bottom:40px;left:52px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--dim);letter-spacing:.15em;text-transform:uppercase;display:flex;align-items:center;gap:12px;opacity:0;animation:fadeup .8s 1s forwards;}
+.hero-scroll::before{content:'';width:40px;height:1px;background:var(--dim);}
+
+.tab-bar{position:sticky;top:57px;z-index:90;background:rgba(9,9,14,0.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--b1);padding:0 52px;display:flex;}
+.tab-btn{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:18px 0;margin-right:40px;color:var(--muted);background:none;border:none;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;}
+.tab-btn:hover{color:var(--text);}
+.tab-btn.active{color:var(--accent);border-bottom-color:var(--accent);}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+
+section{padding:100px 52px;border-top:1px solid var(--b1);}
+.s-wrap{max-width:1100px;margin:0 auto;}
+.s-label{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--accent);letter-spacing:.22em;text-transform:uppercase;margin-bottom:12px;}
+.s-label.purple{color:var(--purple);}
+.s-title{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,5vw,64px);font-weight:300;line-height:1.05;margin-bottom:18px;letter-spacing:-.015em;}
+.s-title em{font-style:italic;color:var(--purple);}
+.s-title em.teal{color:var(--accent);}
+.s-desc{color:var(--muted);max-width:540px;margin-bottom:56px;font-size:16px;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+
+.card{background:var(--s1);border:1px solid var(--b1);border-radius:4px;padding:24px 28px;}
+.card-label{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;}
+.card-title{font-size:15px;font-weight:400;margin-bottom:8px;color:var(--text);}
+.card p{font-size:14px;color:var(--muted);line-height:1.65;}
+.accent-card{border-color:var(--accent-dim);background:rgba(62,207,178,0.03);}
+.purple-card{border-color:var(--purple-dim);background:rgba(139,124,246,0.03);}
+
+.code-block{background:var(--s2);border:1px solid var(--b1);border-radius:4px;padding:20px 24px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.7;overflow-x:auto;}
+.c-green{color:#3ecfb2;}.c-purple{color:#8b7cf6;}.c-amber{color:#e8a44a;}.c-red{color:#e87070;}.c-gray{color:#6e718a;}
+
+.diagram-wrap{background:var(--s1);border:1px solid var(--b1);border-radius:4px;padding:28px;overflow:hidden;}
+.diagram-wrap svg{width:100%;height:auto;display:block;}
+
+.pipeline-demo{background:var(--s1);border:1px solid var(--b1);border-radius:4px;overflow:hidden;}
+.pd-header{padding:14px 22px;border-bottom:1px solid var(--b1);display:flex;justify-content:space-between;align-items:center;}
+.pd-header span{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);}
+.run-btn{font-family:'JetBrains Mono',monospace;font-size:11px;padding:7px 18px;background:var(--accent);color:#05201a;border:none;border-radius:2px;cursor:pointer;font-weight:500;transition:opacity .2s;}
+.run-btn:hover{opacity:.85;}
+.run-btn:disabled{opacity:.35;cursor:default;}
+.pd-steps{display:flex;border-bottom:1px solid var(--b1);}
+.step-ind{flex:1;padding:9px 4px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.04em;color:var(--dim);border-right:1px solid var(--b1);transition:all .3s;}
+.step-ind:last-child{border-right:none;}
+.step-ind.active{color:var(--accent);background:var(--accent-dim);}
+.step-ind.done{color:var(--muted);}
+.pd-table-wrap{overflow-x:auto;}
+table.dt{width:100%;border-collapse:collapse;font-family:'JetBrains Mono',monospace;font-size:11px;}
+table.dt th{padding:9px 16px;text-align:left;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--b1);font-weight:400;}
+table.dt td{padding:8px 16px;border-bottom:1px solid var(--b1);color:var(--text);transition:color .3s,opacity .4s,transform .4s;}
+tr.bad td{color:var(--amber);}
+tr.gone{opacity:0;transform:translateX(10px);}
+tr.fixed td{color:var(--accent);}
+.pd-log{padding:14px 22px;border-top:1px solid var(--b1);min-height:46px;}
+.pd-log p{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);line-height:1.6;}
+.log-ok{color:var(--accent)!important;}
+.log-warn{color:var(--amber)!important;}
+
+.chart-wrap{background:var(--s1);border:1px solid var(--b1);border-radius:4px;padding:28px;}
+
+.pipe-flow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:36px;}
+.pipe-node{background:var(--s2);border:1px solid var(--b1);border-radius:3px;padding:12px 16px;min-width:110px;text-align:center;}
+.pn-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.05em;color:var(--text);}
+.pn-sub{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);margin-top:3px;}
+.pipe-arrow{color:var(--dim);font-size:14px;padding:0 4px;}
+.pipe-node.green-node{border-color:rgba(62,207,178,.3);}
+.pipe-node.green-node .pn-label{color:var(--accent);}
+.pipe-node.amber-node{border-color:rgba(232,164,74,.3);}
+.pipe-node.amber-node .pn-label{color:var(--amber);}
+
+.stack-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:10px;}
+.stack-item{background:var(--s1);border:1px solid var(--b1);border-radius:3px;padding:14px 16px;}
+.si-name{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text);margin-bottom:7px;}
+.si-bar-wrap{height:3px;background:var(--b2);border-radius:2px;overflow:hidden;}
+.si-bar{height:100%;border-radius:2px;background:var(--accent);transition:width 1.1s ease;}
+.si-level{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);margin-top:5px;letter-spacing:.06em;}
+
+.principle-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:48px;}
+.principle-card{border:1px solid var(--b1);border-radius:4px;padding:28px;background:var(--s1);}
+.principle-num{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim);margin-bottom:12px;}
+.principle-title{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;margin-bottom:10px;line-height:1.2;}
+.principle-body{font-size:14px;color:var(--muted);line-height:1.65;}
+
+.mesh-vs{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:48px;}
+.vs-card{background:var(--s1);border:1px solid var(--b1);border-radius:4px;padding:24px;}
+.vs-title{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px;}
+.vs-item{display:flex;gap:10px;font-size:14px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--b1);line-height:1.5;}
+.vs-item:last-child{border-bottom:none;}
+
+.quote-block{border-left:2px solid var(--accent);padding:20px 28px;margin:40px 0;background:rgba(62,207,178,0.04);border-radius:0 4px 4px 0;}
+.quote-block p{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;font-style:italic;line-height:1.5;color:var(--text);}
+.quote-block span{display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.1em;margin-top:12px;text-transform:uppercase;}
+
+footer{padding:56px 52px;border-top:1px solid var(--b1);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;}
+.footer-name{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:var(--muted);}
+.footer-links{display:flex;gap:24px;}
+.footer-links a{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim);text-decoration:none;letter-spacing:.08em;transition:color .2s;}
+.footer-links a:hover{color:var(--accent);}
+
+@keyframes fadeup{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+@media(max-width:768px){
+  nav,.tab-bar{padding:16px 24px;}
+  .hero{padding:130px 24px 70px;}
+  .hero-scroll{left:24px;}
+  section{padding:72px 24px;}
+  .two-col,.principle-grid,.mesh-vs{grid-template-columns:1fr;}
+  .three-col{grid-template-columns:1fr;}
+  footer{padding:40px 24px;}
+  .stack-grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr));}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#home">me.escobar</a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="switchTab('tecnica');return false;">Técnica</a></li>
+    <li><a href="#" onclick="switchTab('estrategia');return false;">Estrategia</a></li>
+    <li><a href="https://github.com/KenaEscobar" target="_blank">GitHub</a></li>
+    <li><a href="https://linkedin.com/in/mariaeugeniaescobarmunoz" target="_blank">LinkedIn</a></li>
+  </ul>
+</nav>
+
+<div id="home" class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Senior Data Engineer · Santiago, Chile · +4 años en AWS</p>
+    <h1>María Eugenia<br><em>Escobar</em></h1>
+    <p class="hero-bio">Diseño y gobierno plataformas de datos en AWS — desde la arquitectura hasta la implementación. Actualmente liderando la estrategia técnica de Data Governance en Coca-Cola Andina con foco en Data Mesh y AWS DataZone.</p>
+    <div class="hero-tags">
+      <span class="tag">AWS DataZone</span>
+      <span class="tag">Data Mesh</span>
+      <span class="tag">Lake Formation</span>
+      <span class="tag">Python</span>
+      <span class="tag">Glue · Athena</span>
+      <span class="tag">Lambda · S3</span>
+      <span class="tag">CloudFormation</span>
+      <span class="tag">SAP · Xtract Universal</span>
+      <span class="tag">GitHub Actions</span>
+    </div>
+  </div>
+  <div class="hero-scroll">explorar hacia abajo</div>
+</div>
+
+<div class="tab-bar">
+  <button class="tab-btn active" id="tab-tecnica" onclick="switchTab('tecnica')">⬡ Técnica</button>
+  <button class="tab-btn" id="tab-estrategia" onclick="switchTab('estrategia')">◈ Estrategia de datos</button>
+</div>
+
+<!-- ═══════ TAB: TÉCNICA ═══════ -->
+<div id="panel-tecnica" class="tab-panel active">
+
+<section id="apis">
+<div class="s-wrap">
+  <p class="s-label reveal">01 · APIs y microservicios</p>
+  <h2 class="s-title reveal">Backend serverless que <em class="teal">conecta</em><br>sistemas reales</h2>
+  <p class="s-desc reveal">APIs REST y microservicios en AWS — Lambda, API Gateway, SQS/SNS, DynamoDB — con foco en seguridad, rendimiento y desacoplamiento.</p>
+
+  <div class="two-col">
+    <div class="reveal">
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 480 320" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono, monospace">
+          <defs>
+            <marker id="arr" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6" fill="none" stroke="#3d3f50" stroke-width="1"/>
+            </marker>
+          </defs>
+          <rect x="20" y="130" width="90" height="58" rx="3" fill="#161721" stroke="#2a2b3d" stroke-width="1"/>
+          <text x="65" y="154" text-anchor="middle" font-size="9" fill="#6e718a" letter-spacing="1">CLIENTE</text>
+          <text x="65" y="170" text-anchor="middle" font-size="10" fill="#dde0ef">Web / App</text>
+          <line x1="112" y1="159" x2="148" y2="159" stroke="#2a2b3d" stroke-width="1.5" marker-end="url(#arr)"/>
+          <text x="130" y="151" text-anchor="middle" font-size="8" fill="#3d3f50">HTTPS</text>
+          <rect x="150" y="110" width="100" height="98" rx="3" fill="#0f1018" stroke="#3ecfb2" stroke-width="1" opacity=".85"/>
+          <text x="200" y="138" text-anchor="middle" font-size="8" fill="#3ecfb2" letter-spacing="1">AWS</text>
+          <text x="200" y="153" text-anchor="middle" font-size="10" fill="#dde0ef">API Gateway</text>
+          <text x="200" y="169" text-anchor="middle" font-size="8" fill="#6e718a">Cognito · IAM</text>
+          <text x="200" y="184" text-anchor="middle" font-size="8" fill="#6e718a">routing</text>
+          <line x1="252" y1="159" x2="286" y2="159" stroke="#2a2b3d" stroke-width="1.5" marker-end="url(#arr)"/>
+          <rect x="288" y="118" width="84" height="82" rx="3" fill="#0f1018" stroke="#8b7cf6" stroke-width="1" opacity=".85"/>
+          <text x="330" y="144" text-anchor="middle" font-size="8" fill="#8b7cf6" letter-spacing="1">AWS</text>
+          <text x="330" y="159" text-anchor="middle" font-size="11" fill="#dde0ef">Lambda</text>
+          <text x="330" y="175" text-anchor="middle" font-size="8" fill="#6e718a">Python 3.x</text>
+          <text x="330" y="190" text-anchor="middle" font-size="8" fill="#6e718a">lógica negocio</text>
+          <line x1="330" y1="200" x2="270" y2="238" stroke="#2a2b3d" stroke-width="1.5" marker-end="url(#arr)"/>
+          <line x1="330" y1="200" x2="330" y2="238" stroke="#2a2b3d" stroke-width="1.5" marker-end="url(#arr)"/>
+          <line x1="330" y1="200" x2="393" y2="238" stroke="#2a2b3d" stroke-width="1.5" marker-end="url(#arr)"/>
+          <rect x="218" y="242" width="80" height="50" rx="3" fill="#161721" stroke="#2a2b3d" stroke-width="1"/>
+          <text x="258" y="262" text-anchor="middle" font-size="8" fill="#6e718a" letter-spacing="1">AWS</text>
+          <text x="258" y="278" text-anchor="middle" font-size="10" fill="#dde0ef">DynamoDB</text>
+          <rect x="288" y="242" width="80" height="50" rx="3" fill="#161721" stroke="#2a2b3d" stroke-width="1"/>
+          <text x="328" y="262" text-anchor="middle" font-size="8" fill="#6e718a" letter-spacing="1">AWS</text>
+          <text x="328" y="278" text-anchor="middle" font-size="10" fill="#dde0ef">SQS / SNS</text>
+          <rect x="358" y="242" width="80" height="50" rx="3" fill="#161721" stroke="#2a2b3d" stroke-width="1"/>
+          <text x="398" y="262" text-anchor="middle" font-size="8" fill="#6e718a" letter-spacing="1">AWS</text>
+          <text x="398" y="278" text-anchor="middle" font-size="10" fill="#dde0ef">S3 / Glue</text>
+          <rect x="20" y="256" width="112" height="24" rx="2" fill="rgba(62,207,178,0.07)" stroke="rgba(62,207,178,0.2)" stroke-width="1"/>
+          <text x="76" y="271" text-anchor="middle" font-size="9" fill="#3ecfb2" letter-spacing="1">CloudFormation IaC</text>
+        </svg>
+      </div>
+    </div>
+    <div>
+      <div class="code-block reveal" style="margin-bottom:14px;">
+        <div class="c-gray"># ejemplo contrato de endpoint</div><br>
+        <div><span class="c-green">POST</span> <span class="c-amber">/v1/eventos</span></div>
+        <div class="c-gray">Authorization: Bearer &lt;token&gt;</div><br>
+        <div class="c-gray">{</div>
+        <div>&nbsp;&nbsp;<span class="c-purple">"origen"</span>: <span class="c-amber">"ingestion-svc"</span>,</div>
+        <div>&nbsp;&nbsp;<span class="c-purple">"tipo"</span>: <span class="c-amber">"dato.recibido"</span>,</div>
+        <div>&nbsp;&nbsp;<span class="c-purple">"payload"</span>: { <span class="c-gray">...</span> }</div>
+        <div class="c-gray">}</div><br>
+        <div><span class="c-green">200</span> <span class="c-gray">→ { "id": "...", "estado": "encolado" }</span></div>
+        <div><span class="c-red">401</span> <span class="c-gray">→ { "error": "no autorizado" }</span></div>
+        <div><span class="c-red">422</span> <span class="c-gray">→ { "error": "validación fallida" }</span></div>
+      </div>
+      <div class="three-col reveal">
+        <div class="card" style="padding:16px 18px;">
+          <div class="card-label">Patrón</div>
+          <div class="card-title">REST + eventos</div>
+          <p>API GW + Lambda + SQS para servicios desacoplados</p>
+        </div>
+        <div class="card" style="padding:16px 18px;">
+          <div class="card-label">Seguridad</div>
+          <div class="card-title">Cognito / IAM</div>
+          <p>Acceso fino vía Lake Formation y roles IAM</p>
+        </div>
+        <div class="card" style="padding:16px 18px;">
+          <div class="card-label">Infra</div>
+          <div class="card-title">IaC siempre</div>
+          <p>Todo en CloudFormation, nada desde consola a mano</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="pipelines">
+<div class="s-wrap">
+  <p class="s-label reveal">02 · Pipelines de datos</p>
+  <h2 class="s-title reveal">De SAP al lago — <em class="teal">cada paso</em><br>con intención</h2>
+  <p class="s-desc reveal">Integración SAP–AWS vía Xtract Universal, procesamiento con Glue y Lambda, gobierno con DataZone y Lake Formation. Coordiné la implementación de MSK con proveedor técnico especializado, actuando como contraparte y validadora funcional.</p>
+
+  <div class="diagram-wrap reveal" style="margin-bottom:28px;">
+    <svg viewBox="0 0 820 108" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono, monospace">
+      <defs>
+        <marker id="arr2" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L6,3 L0,6" fill="none" stroke="#3d3f50" stroke-width="1"/>
+        </marker>
+      </defs>
+      <rect x="10" y="16" width="110" height="66" rx="3" fill="#0f1018" stroke="#2a2b3d" stroke-width="1"/>
+      <text x="65" y="40" text-anchor="middle" font-size="8" fill="#6e718a" letter-spacing="1">FUENTE</text>
+      <text x="65" y="56" text-anchor="middle" font-size="10" fill="#dde0ef">SAP ERP</text>
+      <text x="65" y="72" text-anchor="middle" font-size="8" fill="#3d3f50">Xtract Universal</text>
+      <line x1="122" y1="49" x2="152" y2="49" stroke="#2a2b3d" stroke-width="1.5" marker-end="url(#arr2)"/>
+      <rect x="154" y="16" width="110" height="66" rx="3" fill="#0f1018" stroke="#e8a44a" stroke-width="1" opacity=".7"/>
+      <text x="209" y="40" text-anchor="middle" font-size="8" fill="#e8a44a" letter-spacing="1">STREAMING</text>
+      <text x="209" y="56" text-anchor="middle" font-size="10" fill="#dde0ef">MSK / Kafka</text>
+      <text x="209" y="72" text-anchor="middle" font-size="8" fill="#3d3f50">near real-time</text>
+      <line x1="266" y1="49" x2="296" y2="49" stroke="#2a2b3d" stroke-width="1.5" marker-end="url(#arr2)"/>
+      <rect x="298" y="16" width="110" height="66" rx="3" fill="#0f1018" stroke="#3ecfb2" stroke-width="1" opacity=".8"/>
+      <text x="353" y="40" text-anchor="middle" font-size="8" fill="#3ecfb2" letter-spacing="1">INGESTIÓN</text>
+      <text x="353" y="56" text-anchor="middle" font-size="10" fill="#dde0ef">Lambda</text>
+      <text x="353" y="72" text-anchor="middle" font-size="8" fill="#3d3f50">validar · enrutar</text>
+      <line x1="410" y1="49" x2="440" y2="49" stroke="#2a2b3d" stroke-width="1.5" marker-end="url(#arr2)"/>
+      <rect x="442" y="16" width="110" height="66" rx="3" fill="#0f1018" stroke="#3ecfb2" stroke-width="1"/>
+      <text x="497" y="40" text-anchor="middle" font-size="8" fill="#3ecfb2" letter-spacing="1">TRANSFORMAR</text>
+      <text x="497" y="56" text-anchor="middle" font-size="10" fill="#dde0ef">Glue · Python</text>
+      <text x="497" y="72" text-anchor="middle" font-size="8" fill="#3d3f50">limpiar · S3</text>
+      <line x1="554" y1="49" x2="584" y2="49" stroke="#2a2b3d" stroke-width="1.5" marker-end="url(#arr2)"/>
+      <rect x="586" y="16" width="110" height="66" rx="3" fill="#0f1018" stroke="#8b7cf6" stroke-width="1" opacity=".9"/>
+      <text x="641" y="40" text-anchor="middle" font-size="8" fill="#8b7cf6" letter-spacing="1">GOBERNAR</text>
+      <text x="641" y="56" text-anchor="middle" font-size="10" fill="#dde0ef">DataZone</text>
+      <text x="641" y="72" text-anchor="middle" font-size="8" fill="#3d3f50">catálogo · linaje</text>
+      <line x1="698" y1="49" x2="728" y2="49" stroke="#2a2b3d" stroke-width="1.5" marker-end="url(#arr2)"/>
+      <rect x="730" y="16" width="82" height="66" rx="3" fill="#0f1018" stroke="#8b7cf6" stroke-width="1" opacity=".55"/>
+      <text x="771" y="40" text-anchor="middle" font-size="8" fill="#8b7cf6" letter-spacing="1">SERVIR</text>
+      <text x="771" y="56" text-anchor="middle" font-size="10" fill="#dde0ef">Athena</text>
+      <text x="771" y="72" text-anchor="middle" font-size="8" fill="#3d3f50">analítica</text>
+      <rect x="10" y="88" width="175" height="14" rx="2" fill="rgba(232,164,74,0.06)" stroke="rgba(232,164,74,0.18)" stroke-width="1"/>
+      <text x="97" y="99" text-anchor="middle" font-size="8" fill="#e8a44a" letter-spacing="1">CloudWatch · multi-región</text>
+    </svg>
+  </div>
+
+  <p style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;" class="reveal">Demo interactivo — limpieza de datos</p>
+  <div class="pipeline-demo reveal">
+    <div class="pd-header">
+      <span>cleaning_pipeline.py</span>
+      <button class="run-btn" id="runBtn" onclick="runPipeline()">▶ Ejecutar pipeline</button>
+    </div>
+    <div class="pd-steps">
+      <div class="step-ind" id="st0">01 · ingestar</div>
+      <div class="step-ind" id="st1">02 · deduplicar</div>
+      <div class="step-ind" id="st2">03 · nulos</div>
+      <div class="step-ind" id="st3">04 · validar</div>
+      <div class="step-ind" id="st4">05 · normalizar</div>
+      <div class="step-ind" id="st5">06 · salida ✓</div>
+    </div>
+    <div class="pd-table-wrap">
+      <table class="dt" id="dataTable">
+        <thead><tr><th>id</th><th>cliente</th><th>edad</th><th>ingreso</th><th>región</th></tr></thead>
+        <tbody id="dataBody"></tbody>
+      </table>
+    </div>
+    <div class="pd-log"><p id="logMsg">Listo. Haz clic en "Ejecutar pipeline" para procesar el dataset.</p></div>
+  </div>
+</div>
+</section>
+
+<section id="analysis">
+<div class="s-wrap">
+  <p class="s-label reveal">03 · Análisis</p>
+  <h2 class="s-title reveal">Datos que explican el <em class="teal">por qué,</em><br>no solo el qué</h2>
+  <p class="s-desc reveal">Transformación de datos limpios en decisiones — distribución, agregación, detección de outliers, con Python, hablando el idioma del negocio.</p>
+  <div class="two-col">
+    <div class="reveal">
+      <div class="chart-wrap">
+        <canvas id="analysisChart" height="260"></canvas>
+      </div>
+    </div>
+    <div>
+      <div class="code-block reveal" style="margin-bottom:14px;">
+        <div class="c-gray"># pandas + matplotlib</div><br>
+        <div><span class="c-purple">import</span> pandas <span class="c-purple">as</span> pd</div>
+        <div><span class="c-purple">import</span> matplotlib.pyplot <span class="c-purple">as</span> plt</div><br>
+        <div>df = pd.<span class="c-green">read_parquet</span>(<span class="c-amber">'cleaned.parquet'</span>)</div><br>
+        <div class="c-gray"># ingresos por región</div>
+        <div>resumen = df.<span class="c-green">groupby</span>(<span class="c-amber">'region'</span>)[</div>
+        <div>&nbsp;&nbsp;<span class="c-amber">'ingreso'</span>].<span class="c-green">agg</span>([<span class="c-amber">'sum'</span>,<span class="c-amber">'mean'</span>,<span class="c-amber">'count'</span>]</div>
+        <div>).<span class="c-green">sort_values</span>(<span class="c-amber">'sum'</span>, ascending=<span class="c-red">False</span>)</div><br>
+        <div class="c-gray"># detección de outliers (IQR)</div>
+        <div>q1, q3 = df[<span class="c-amber">'ingreso'</span>].<span class="c-green">quantile</span>([<span class="c-green">.25</span>,<span class="c-green">.75</span>])</div>
+        <div>iqr = q3 - q1</div>
+        <div>outliers = df[df[<span class="c-amber">'ingreso'</span>] &gt; q3 + <span class="c-green">1.5</span>*iqr]</div>
+      </div>
+      <div class="two-col reveal" style="gap:10px;">
+        <div class="card" style="padding:14px 18px;"><div class="card-label">Herramientas</div><div class="card-title">pandas · numpy</div><p>EDA, agregación, series de tiempo</p></div>
+        <div class="card" style="padding:14px 18px;"><div class="card-label">Visualización</div><div class="card-title">matplotlib · Athena</div><p>Gráficos de distribución y tendencias</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="cicd">
+<div class="s-wrap">
+  <p class="s-label reveal">04 · CI/CD</p>
+  <h2 class="s-title reveal">Código que llega a producción<br><em class="teal">sin sorpresas</em></h2>
+  <p class="s-desc reveal">GitHub Actions para Lambda y Glue jobs — linting, formato y despliegue automatizado. CloudFormation con todo el stack versionado junto al código.</p>
+
+  <div class="pipe-flow reveal">
+    <div class="pipe-node"><div class="pn-label">git push</div><div class="pn-sub">main / PR</div></div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-node"><div class="pn-label">lint · formato</div><div class="pn-sub">ruff · black</div></div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-node"><div class="pn-label">cfn deploy</div><div class="pn-sub">CloudFormation</div></div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-node amber-node"><div class="pn-label">staging</div><div class="pn-sub">validación</div></div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-node green-node"><div class="pn-label">producción</div><div class="pn-sub">AWS</div></div>
+  </div>
+
+  <div class="two-col reveal">
+    <div class="card">
+      <div class="card-label">Plataforma</div>
+      <div class="card-title" style="margin-bottom:12px;">GitHub Actions · AWS</div>
+      <div class="code-block" style="background:var(--bg);font-size:11px;">
+        <div class="c-gray"># .github/workflows/deploy.yml</div>
+        <div><span class="c-purple">on</span>:</div>
+        <div>&nbsp;&nbsp;<span class="c-purple">push</span>: {<span class="c-amber">branches</span>: [main]}</div><br>
+        <div><span class="c-purple">jobs</span>:</div>
+        <div>&nbsp;&nbsp;<span class="c-green">deploy</span>:</div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;runs-on: ubuntu-latest</div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;steps:</div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- <span class="c-amber">uses</span>: actions/checkout@v4</div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- <span class="c-amber">run</span>: <span class="c-green">make lint deploy</span></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div class="card accent-card">
+        <div class="card-label">Práctica</div>
+        <div class="card-title">Infraestructura como código</div>
+        <p>Stacks de CloudFormation versionados — nada se toca desde la consola sin registro</p>
+      </div>
+      <div class="card purple-card">
+        <div class="card-label">Práctica</div>
+        <div class="card-title">Despliegue por entornos</div>
+        <p>Dev → staging → prod con el mismo stack y validación en cada salto</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="stack">
+<div class="s-wrap">
+  <p class="s-label reveal">05 · Stack</p>
+  <h2 class="s-title reveal">Lo que uso en producción</h2>
+  <p class="s-desc reveal">+4 años de uso real en Coca-Cola Andina y BICE VIDA. No tutoriales — datos reales, escala LATAM, errores reales resueltos.</p>
+  <div class="stack-grid reveal" id="stackGrid"></div>
+</div>
+</section>
+
+</div><!-- fin panel-tecnica -->
+
+
+<!-- ═══════ TAB: ESTRATEGIA ═══════ -->
+<div id="panel-estrategia" class="tab-panel">
+
+<section>
+<div class="s-wrap">
+  <p class="s-label purple reveal">Gobierno de datos</p>
+  <h2 class="s-title reveal">Sin gobierno, los datos son<br><em>ruido costoso</em></h2>
+  <p class="s-desc reveal">Construir pipelines es la parte visible. El gobierno de datos decide si esos pipelines generan valor o generan deuda técnica y decisiones equivocadas.</p>
+
+  <div class="quote-block reveal">
+    <p>"Los datos sin contexto son números. El contexto sin gobierno se pierde. Gobernar datos es hacer que el conocimiento de la organización sobreviva a las personas."</p>
+    <span>— Principio de trabajo</span>
+  </div>
+
+  <div class="principle-grid reveal">
+    <div class="principle-card" style="border-color:rgba(62,207,178,0.2);">
+      <div class="principle-num">01</div>
+      <div class="principle-title">Calidad de datos</div>
+      <div class="principle-body">Un dato de mala calidad no es mejor que no tener el dato — es peor, porque genera confianza falsa. La calidad se define, se mide y se monitorea, no se asume. Eso requiere reglas de validación, alertas y ownership claro por dominio.</div>
+    </div>
+    <div class="principle-card" style="border-color:rgba(139,124,246,0.2);">
+      <div class="principle-num">02</div>
+      <div class="principle-title">Linaje de datos</div>
+      <div class="principle-body">¿De dónde vino este número? ¿Qué transformaciones sufrió? Sin linaje, auditar un reporte es trabajo forense. Con linaje, el camino de una métrica hasta su fuente es trazable en segundos — reduce riesgo regulatorio y acelera el debugging.</div>
+    </div>
+    <div class="principle-card" style="border-color:rgba(232,164,74,0.2);">
+      <div class="principle-num">03</div>
+      <div class="principle-title">Ownership y contratos</div>
+      <div class="principle-body">Cada dominio de datos tiene un dueño responsable de calidad y disponibilidad. Los contratos de datos formalizan el acuerdo: qué se entrega, en qué formato, con qué SLA. Sin esto, los pipelines dependen de coordinación humana frágil.</div>
+    </div>
+    <div class="principle-card" style="border-color:rgba(62,207,178,0.15);">
+      <div class="principle-num">04</div>
+      <div class="principle-title">Seguridad y acceso fino</div>
+      <div class="principle-body">El acceso a datos debe ser el mínimo necesario por rol y propósito. Lake Formation + IAM permiten permisos a nivel de columna y fila — esencial en entornos con datos sensibles financieros, de clientes o de RRHH.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section style="border-top:1px solid var(--b1);">
+<div class="s-wrap">
+  <p class="s-label purple reveal">Arquitectura de datos</p>
+  <h2 class="s-title reveal">Data Mesh: <em>por qué importa</em><br>la arquitectura</h2>
+  <p class="s-desc reveal">No es una herramienta ni un producto — es un cambio de paradigma sobre quién es responsable de los datos. Y tiene consecuencias muy concretas en cómo se construye la plataforma.</p>
+
+  <div class="mesh-vs reveal">
+    <div class="vs-card">
+      <div class="vs-title" style="color:var(--muted);">Data Lake centralizado</div>
+      <div class="vs-item"><span style="color:var(--amber);margin-right:4px;">▸</span><span>Un equipo central es cuello de botella de todo</span></div>
+      <div class="vs-item"><span style="color:var(--amber);margin-right:4px;">▸</span><span>Los productores no conocen cómo se usan sus datos</span></div>
+      <div class="vs-item"><span style="color:var(--amber);margin-right:4px;">▸</span><span>Escalar requiere escalar el equipo central</span></div>
+      <div class="vs-item"><span style="color:var(--amber);margin-right:4px;">▸</span><span>El linaje se pierde entre sistemas</span></div>
+      <div class="vs-item"><span style="color:var(--amber);margin-right:4px;">▸</span><span>Calidad inconsistente: nadie es dueño del dato</span></div>
+    </div>
+    <div class="vs-card accent-card">
+      <div class="vs-title" style="color:var(--accent);">Data Mesh descentralizado</div>
+      <div class="vs-item"><span style="color:var(--accent);margin-right:4px;">▸</span><span>Cada dominio es dueño y responsable de su dato</span></div>
+      <div class="vs-item"><span style="color:var(--accent);margin-right:4px;">▸</span><span>Los productores publican data products con SLA</span></div>
+      <div class="vs-item"><span style="color:var(--accent);margin-right:4px;">▸</span><span>Escala por dominio, sin depender del equipo central</span></div>
+      <div class="vs-item"><span style="color:var(--accent);margin-right:4px;">▸</span><span>Linaje y contratos formales entre dominios</span></div>
+      <div class="vs-item"><span style="color:var(--accent);margin-right:4px;">▸</span><span>Calidad gestionada por quien mejor conoce el dato</span></div>
+    </div>
+  </div>
+
+  <div class="diagram-wrap reveal">
+    <svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono, monospace">
+      <rect x="220" y="80" width="260" height="60" rx="3" fill="rgba(139,124,246,0.08)" stroke="rgba(139,124,246,0.3)" stroke-width="1"/>
+      <text x="350" y="105" text-anchor="middle" font-size="9" fill="#8b7cf6" letter-spacing="1">PLANO DE GOBIERNO</text>
+      <text x="350" y="122" text-anchor="middle" font-size="10" fill="#dde0ef">AWS DataZone · Lake Formation</text>
+      <rect x="20" y="10" width="130" height="68" rx="3" fill="#0f1018" stroke="#3ecfb2" stroke-width="1" opacity=".8"/>
+      <text x="85" y="32" text-anchor="middle" font-size="8" fill="#3ecfb2" letter-spacing="1">DOMINIO</text>
+      <text x="85" y="50" text-anchor="middle" font-size="11" fill="#dde0ef">Ventas</text>
+      <text x="85" y="66" text-anchor="middle" font-size="8" fill="#6e718a">data product owner</text>
+      <rect x="20" y="142" width="130" height="68" rx="3" fill="#0f1018" stroke="#3ecfb2" stroke-width="1" opacity=".8"/>
+      <text x="85" y="164" text-anchor="middle" font-size="8" fill="#3ecfb2" letter-spacing="1">DOMINIO</text>
+      <text x="85" y="182" text-anchor="middle" font-size="11" fill="#dde0ef">Finanzas</text>
+      <text x="85" y="198" text-anchor="middle" font-size="8" fill="#6e718a">data product owner</text>
+      <rect x="550" y="10" width="130" height="68" rx="3" fill="#0f1018" stroke="#8b7cf6" stroke-width="1" opacity=".8"/>
+      <text x="615" y="32" text-anchor="middle" font-size="8" fill="#8b7cf6" letter-spacing="1">DOMINIO</text>
+      <text x="615" y="50" text-anchor="middle" font-size="11" fill="#dde0ef">Operaciones</text>
+      <text x="615" y="66" text-anchor="middle" font-size="8" fill="#6e718a">data product owner</text>
+      <rect x="550" y="142" width="130" height="68" rx="3" fill="#0f1018" stroke="#8b7cf6" stroke-width="1" opacity=".8"/>
+      <text x="615" y="164" text-anchor="middle" font-size="8" fill="#8b7cf6" letter-spacing="1">DOMINIO</text>
+      <text x="615" y="182" text-anchor="middle" font-size="11" fill="#dde0ef">RRHH</text>
+      <text x="615" y="198" text-anchor="middle" font-size="8" fill="#6e718a">data product owner</text>
+      <line x1="150" y1="44" x2="220" y2="100" stroke="#2a2b3d" stroke-width="1" stroke-dasharray="4,4"/>
+      <line x1="150" y1="176" x2="220" y2="120" stroke="#2a2b3d" stroke-width="1" stroke-dasharray="4,4"/>
+      <line x1="550" y1="44" x2="480" y2="100" stroke="#2a2b3d" stroke-width="1" stroke-dasharray="4,4"/>
+      <line x1="550" y1="176" x2="480" y2="120" stroke="#2a2b3d" stroke-width="1" stroke-dasharray="4,4"/>
+    </svg>
+  </div>
+</div>
+</section>
+
+<section style="border-top:1px solid var(--b1);">
+<div class="s-wrap">
+  <p class="s-label purple reveal">AWS DataZone en práctica</p>
+  <h2 class="s-title reveal">Lo que DataZone resuelve<br><em>que un lago solo no puede</em></h2>
+  <p class="s-desc reveal">Lideré la primera adopción de AWS DataZone en Coca-Cola Andina. Esto es lo que aprendí sobre por qué importa y qué cambia en la organización.</p>
+
+  <div class="three-col reveal" style="margin-bottom:40px;">
+    <div class="card accent-card">
+      <div class="card-label">Problema que resuelve</div>
+      <div class="card-title">Descubrimiento de datos</div>
+      <p>Sin DataZone, encontrar un dataset disponible depende de conocer a la persona correcta. DataZone crea un catálogo con búsqueda, descripción, propietario y SLA — los consumidores se autogestionan.</p>
+    </div>
+    <div class="card purple-card">
+      <div class="card-label">Problema que resuelve</div>
+      <div class="card-title">Acceso gobernado</div>
+      <p>El acceso a un dato debe ser aprobado, registrado y revocable. DataZone integra flujos de solicitud con Lake Formation para que los permisos sean auditables, no dependan de tickets manuales.</p>
+    </div>
+    <div class="card">
+      <div class="card-label">Problema que resuelve</div>
+      <div class="card-title">Trazabilidad técnica</div>
+      <p>Integrado con Glue y S3, DataZone captura linaje automático — desde qué job generó un asset hasta qué tabla lo consume. Esencial para auditorías y debugging de métricas de negocio.</p>
+    </div>
+  </div>
+
+  <div class="quote-block reveal" style="border-left-color:var(--purple);">
+    <p>"El catálogo no es documentación opcional — es la interfaz pública del dominio hacia el resto de la organización."</p>
+    <span>— Lección de implementación en Coca-Cola Andina</span>
+  </div>
+</div>
+</section>
+
+<section style="border-top:1px solid var(--b1);">
+<div class="s-wrap">
+  <p class="s-label purple reveal">Trayectoria</p>
+  <h2 class="s-title reveal">De consumir datos<br><em>a gobernarlos</em></h2>
+  <p class="s-desc reveal">No llegué a Data Governance por accidente. Primero fui usuaria y analista de datos — entendí por qué importan al negocio — antes de construirlos desde el lado técnico. Ese recorrido define cómo pienso.</p>
+
+  <p style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px;" class="reveal">Etapa actual · Ingeniería + Gobierno</p>
+  <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:40px;" class="reveal">
+    <div class="card" style="border-left:2px solid var(--accent);border-radius:0 4px 4px 0;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <div>
+          <div class="card-label">Feb 2025 – Presente · Coca-Cola Andina</div>
+          <div class="card-title">Data Governance Technical Strategist</div>
+        </div>
+        <span class="tag" style="border-color:var(--accent-dim);color:var(--accent);">actual</span>
+      </div>
+      <p>Definición de políticas, estándares y procesos de gobierno de datos a nivel organizacional. Primera adopción de AWS DataZone en la empresa. Diseño de arquitectura Data Mesh con dominios, ownership y contratos de datos entre equipos.</p>
+    </div>
+    <div class="card">
+      <div style="margin-bottom:10px;">
+        <div class="card-label">Jul 2023 – Feb 2025 · Coca-Cola Andina</div>
+        <div class="card-title">IT Solution Developer Senior — DataLake / Middleware</div>
+      </div>
+      <p>Contraparte técnica en arquitectura de ingesta near real-time desde SAP hacia AWS vía Xtract Universal. Coordiné implementación de MSK/Kafka junto a proveedor técnico externo. Validé funcional y técnicamente los componentes entregados: Lambda, SQS, DynamoDB, Glue.</p>
+    </div>
+    <div class="card">
+      <div style="margin-bottom:10px;">
+        <div class="card-label">Nov 2022 – Oct 2023 · Coca-Cola Andina</div>
+        <div class="card-title">Solution Developer Senior — Microservicios serverless</div>
+      </div>
+      <p>Desarrollo backend serverless en AWS, integración con bases de datos relacionales y NoSQL, procesamiento y transformación de datos con Python aplicando reglas de negocio.</p>
+    </div>
+    <div class="card">
+      <div style="margin-bottom:10px;">
+        <div class="card-label">Oct 2021 – Nov 2022 · BICE VIDA</div>
+        <div class="card-title">Data Engineer — DataLake</div>
+      </div>
+      <p>Integración de nuevas fuentes al Data Lake corporativo, toma de requerimientos con áreas de negocio, PoCs para modernización tecnológica y capacitación de equipos.</p>
+    </div>
+    <div class="card">
+      <div style="margin-bottom:10px;">
+        <div class="card-label">Ene – Sep 2021 · Monkey BITness</div>
+        <div class="card-title">Data Analyst — NLP y APIs</div>
+      </div>
+      <p>Análisis de datos de redes sociales mediante extracción desde APIs REST. Análisis de sentimiento con NLTK, tokenización y modelos de machine learning. Python, SQL/PostgreSQL. Primer contacto intenso con pipelines de extracción y procesamiento de texto.</p>
+    </div>
+  </div>
+
+  <p style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--purple);letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px;" class="reveal">Etapa anterior · Análisis y gestión estratégica con datos</p>
+  <div style="display:flex;flex-direction:column;gap:14px;" class="reveal">
+    <div class="card purple-card">
+      <div style="margin-bottom:10px;">
+        <div class="card-label">2017 – 2020 · Duoc UC</div>
+        <div class="card-title">Analista de Desarrollo Académico</div>
+      </div>
+      <p>Análisis bimestral de matrículas, deserción y rendimiento académico para informar decisiones estratégicas institucionales. Gestión de presupuesto operativo (OPEX), seguimiento de plan de desarrollo con controles trimestrales, y auditorías de calidad. Trabajo con datos como insumo directo para la toma de decisiones — antes de que se llamara "data-driven".</p>
+    </div>
+    <div class="card purple-card">
+      <div style="margin-bottom:10px;">
+        <div class="card-label">2008 – 2015 · SURA Chile</div>
+        <div class="card-title">Ejecutiva Canal Web — 7 años</div>
+      </div>
+      <p>Definición de requerimientos de usuario, pruebas QA y de usabilidad, y reportes de métricas de adopción web. Siete años aprendiendo a leer datos desde el lado del negocio y del usuario — entendiendo qué preguntas importan antes de saber cómo responderlas técnicamente. Esa mirada no se aprende en un curso.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section style="border-top:1px solid var(--b1);">
+<div class="s-wrap">
+  <p class="s-label purple reveal">Aprendizaje continuo</p>
+  <h2 class="s-title reveal">Cursos para <em>validar</em><br>lo que ya practico</h2>
+  <p class="s-desc reveal">No saco cursos para aprender algo desde cero — los saco cuando ya lo estoy usando en el trabajo y quiero formalizarlo o encontrar los huecos. Eso cambia cómo se asimila el contenido.</p>
+
+  <!-- TIER 1: Formación universitaria -->
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;" class="reveal">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);background:rgba(232,164,74,0.1);border:1px solid rgba(232,164,74,0.25);border-radius:2px;padding:4px 10px;white-space:nowrap;">Formación universitaria</div>
+    <div style="flex:1;height:1px;background:rgba(232,164,74,0.15);"></div>
+  </div>
+  <div class="two-col reveal" style="margin-bottom:40px;">
+    <div style="border:1px solid rgba(232,164,74,0.35);border-radius:4px;padding:24px 28px;background:rgba(232,164,74,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--amber);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;">Pontificia Universidad Católica de Chile</div>
+          <div style="font-size:16px;color:var(--text);font-weight:400;line-height:1.3;">Diplomado en Python y Ciencia de Datos</div>
+        </div>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:9px;padding:4px 10px;border:1px solid rgba(232,164,74,0.3);border-radius:2px;color:var(--amber);white-space:nowrap;">Mar 2023 – Oct 2024</span>
+      </div>
+      <p style="font-size:14px;color:var(--muted);line-height:1.65;margin-bottom:14px;">18 meses. Procesamiento y análisis de datos, Python aplicado a ciencia de datos. Programa estructurado con evaluaciones académicas formales — no un curso de internet.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:10px;padding:4px 10px;background:rgba(232,164,74,0.08);border:1px solid rgba(232,164,74,0.2);border-radius:2px;color:var(--amber);">18 meses</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:10px;padding:4px 10px;background:rgba(232,164,74,0.08);border:1px solid rgba(232,164,74,0.2);border-radius:2px;color:var(--amber);">UC Chile</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:10px;padding:4px 10px;background:rgba(232,164,74,0.08);border:1px solid rgba(232,164,74,0.2);border-radius:2px;color:var(--amber);">Python · Data Science</span>
+      </div>
+    </div>
+    <div style="border:1px solid rgba(232,164,74,0.35);border-radius:4px;padding:24px 28px;background:rgba(232,164,74,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--amber);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;">Pontificia Universidad Católica de Chile</div>
+          <div style="font-size:16px;color:var(--text);font-weight:400;line-height:1.3;">Curso Python y la Web</div>
+        </div>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:9px;padding:4px 10px;border:1px solid rgba(232,164,74,0.3);border-radius:2px;color:var(--amber);white-space:nowrap;">Mar – May 2021</span>
+      </div>
+      <p style="font-size:14px;color:var(--muted);line-height:1.65;margin-bottom:14px;">Curso universitario con créditos formales, evaluación académica y 100% de asistencia. Escuela de Ingeniería UC.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div style="background:rgba(9,9,14,0.6);border:1px solid var(--b1);border-radius:3px;padding:10px 14px;text-align:center;">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--amber);font-weight:500;">6,2</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:.06em;margin-top:2px;">nota final / 7,0</div>
+        </div>
+        <div style="background:rgba(9,9,14,0.6);border:1px solid var(--b1);border-radius:3px;padding:10px 14px;text-align:center;">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--amber);font-weight:500;">100%</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:.06em;margin-top:2px;">asistencia</div>
+        </div>
+        <div style="background:rgba(9,9,14,0.6);border:1px solid var(--b1);border-radius:3px;padding:10px 14px;text-align:center;">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--amber);font-weight:500;">5</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:.06em;margin-top:2px;">créditos UC</div>
+        </div>
+        <div style="background:rgba(9,9,14,0.6);border:1px solid var(--b1);border-radius:3px;padding:10px 14px;text-align:center;">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--amber);font-weight:500;">35h</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:.06em;margin-top:2px;">cronológicas</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIER 2: Certificaciones profesionales -->
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;" class="reveal">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--purple);background:var(--purple-dim);border:1px solid rgba(139,124,246,0.25);border-radius:2px;padding:4px 10px;white-space:nowrap;">Certificaciones profesionales</div>
+    <div style="flex:1;height:1px;background:rgba(139,124,246,0.15);"></div>
+  </div>
+  <div class="two-col reveal" style="margin-bottom:40px;">
+    <div class="card purple-card">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--purple);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;">Udacity</div>
+      <div style="font-size:15px;color:var(--text);margin-bottom:8px;">Data Architect — Data Modeling, Warehousing &amp; Database Administration</div>
+      <p style="font-size:13px;color:var(--muted);">Jun – Sep 2024. Programa estructurado con proyectos evaluados. Modelado de datos, warehousing, administración.</p>
+    </div>
+    <div class="card purple-card">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--purple);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;">Coursera</div>
+      <div style="font-size:15px;color:var(--text);margin-bottom:8px;">DataOps Methodology</div>
+      <p style="font-size:13px;color:var(--muted);">Metodología DataOps aplicada a pipelines de datos, calidad y entrega continua de datos.</p>
+    </div>
+  </div>
+
+  <!-- TIER 3: Cursos de validación -->
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;" class="reveal">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);background:rgba(110,113,138,0.1);border:1px solid rgba(110,113,138,0.2);border-radius:2px;padding:4px 10px;white-space:nowrap;">Cursos de validación práctica</div>
+    <div style="flex:1;height:1px;background:var(--b1);"></div>
+  </div>
+  <div class="three-col reveal">
+    <div class="card" style="padding:18px 20px;">
+      <div class="card-label">Gobierno y arquitectura</div>
+      <div style="display:flex;flex-direction:column;gap:0;">
+        <div style="font-size:12px;color:var(--muted);padding:7px 0;border-bottom:1px solid var(--b1);display:flex;justify-content:space-between;"><span>Data Mesh quick intro</span><span style="color:var(--dim);">Udemy</span></div>
+        <div style="font-size:12px;color:var(--muted);padding:7px 0;border-bottom:1px solid var(--b1);display:flex;justify-content:space-between;"><span>Metadata Management Masterclass</span><span style="color:var(--dim);">Udemy</span></div>
+        <div style="font-size:12px;color:var(--muted);padding:7px 0;display:flex;justify-content:space-between;"><span>Data Security Fundamentals</span><span style="color:var(--dim);">Udemy</span></div>
+      </div>
+    </div>
+    <div class="card" style="padding:18px 20px;">
+      <div class="card-label">AWS y cloud</div>
+      <div style="display:flex;flex-direction:column;gap:0;">
+        <div style="font-size:12px;color:var(--muted);padding:7px 0;border-bottom:1px solid var(--b1);display:flex;justify-content:space-between;"><span>Cloud Architecture Advanced</span><span style="color:var(--dim);">LinkedIn</span></div>
+        <div style="font-size:12px;color:var(--muted);padding:7px 0;border-bottom:1px solid var(--b1);display:flex;justify-content:space-between;"><span>AWS Cost &amp; Performance</span><span style="color:var(--dim);">LinkedIn</span></div>
+        <div style="font-size:12px;color:var(--muted);padding:7px 0;display:flex;justify-content:space-between;"><span>AWS RDS MySQL con Lambdas</span><span style="color:var(--dim);">LinkedIn</span></div>
+      </div>
+    </div>
+    <div class="card" style="padding:18px 20px;">
+      <div class="card-label">Ingeniería y análisis</div>
+      <div style="display:flex;flex-direction:column;gap:0;">
+        <div style="font-size:12px;color:var(--muted);padding:7px 0;border-bottom:1px solid var(--b1);display:flex;justify-content:space-between;"><span>Data Engineering Foundations</span><span style="color:var(--dim);">LinkedIn</span></div>
+        <div style="font-size:12px;color:var(--muted);padding:7px 0;border-bottom:1px solid var(--b1);display:flex;justify-content:space-between;"><span>Advanced SQL for Data Scientists</span><span style="color:var(--dim);">LinkedIn</span></div>
+        <div style="font-size:12px;color:var(--muted);padding:7px 0;display:flex;justify-content:space-between;"><span>ETL with Python</span><span style="color:var(--dim);">LinkedIn</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+</div><!-- fin panel-estrategia -->
+
+<footer>
+  <div class="footer-name">María Eugenia Escobar</div>
+  <div class="footer-links">
+    <a href="https://linkedin.com/in/mariaeugeniaescobarmunoz" target="_blank">LinkedIn</a>
+    <a href="https://github.com/KenaEscobar" target="_blank">GitHub</a>
+    <a href="mailto:maesmu00@gmail.com">maesmu00@gmail.com</a>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+function switchTab(name) {
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+  document.getElementById('tab-'+name).classList.add('active');
+  window.scrollTo({top:document.querySelector('.tab-bar').offsetTop-57,behavior:'smooth'});
+  setTimeout(triggerReveal,80);
+}
+
+function triggerReveal() {
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el=>{
+    const r=el.getBoundingClientRect();
+    if(r.top<window.innerHeight-40)el.classList.add('visible');
+  });
+}
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:0.08,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// PIPELINE DEMO
+const raw=[
+  {id:1,cliente:'alice smith',  edad:'28', ingreso:'12500.00', region:'NORTE'},
+  {id:2,cliente:'BOB jones',    edad:'',   ingreso:'N/A',      region:'Sur'},
+  {id:3,cliente:'carol white',  edad:'32', ingreso:'18200.50', region:'norte'},
+  {id:3,cliente:'carol white',  edad:'32', ingreso:'18200.50', region:'norte'},
+  {id:4,cliente:'',             edad:'45', ingreso:'-500',     region:'centro'},
+  {id:5,cliente:'david lee',    edad:'abc',ingreso:'9800.00',  region:'SUR'},
+  {id:6,cliente:'eve martin',   edad:'29', ingreso:'15300.00', region:'Centro'},
+];
+let running=false;
+
+function renderTable(data,opts={}){
+  const tb=document.getElementById('dataBody');
+  tb.innerHTML='';
+  data.forEach((r,i)=>{
+    const tr=document.createElement('tr');
+    if(opts.bad&&opts.bad.includes(i))tr.className='bad';
+    if(opts.gone&&opts.gone.includes(i)){tr.className='gone';setTimeout(()=>tr.style.display='none',450);}
+    if(opts.fixed&&opts.fixed.includes(i))tr.className='fixed';
+    tr.innerHTML=`<td>${r.id}</td><td>${r.cliente||'<span style="color:#e87070">VACÍO</span>'}</td><td>${r.edad||'<span style="color:#e8a44a">nulo</span>'}</td><td>${r.ingreso}</td><td>${r.region}</td>`;
+    tb.appendChild(tr);
+  });
+}
+
+function setStep(n){
+  for(let i=0;i<6;i++){
+    const el=document.getElementById('st'+i);
+    el.className='step-ind'+(i<n?' done':i===n?' active':'');
+  }
+}
+
+function log(msg,type=''){
+  document.getElementById('logMsg').innerHTML=`<span class="${type?'log-'+type:''}">${msg}</span>`;
+}
+
+function sleep(ms){return new Promise(r=>setTimeout(r,ms));}
+
+async function runPipeline(){
+  if(running)return;running=true;
+  const btn=document.getElementById('runBtn');btn.disabled=true;
+
+  setStep(0);renderTable(raw,{bad:[1,3,4,5]});
+  log('Ingestando datos desde S3 — 7 filas. Problemas marcados en amarillo.','warn');await sleep(1800);
+
+  setStep(1);renderTable(raw,{gone:[3],bad:[1,4,5]});
+  log('Duplicado detectado: id=3 aparece dos veces. Eliminando...','warn');await sleep(1500);
+  const ded=raw.filter((_,i)=>i!==3);
+  renderTable(ded,{bad:[1,3,4]});
+  log('Deduplicado: quedan 6 filas.','ok');await sleep(1600);
+
+  setStep(2);
+  const med=29;
+  const s2=ded.filter((_,i)=>i!==3).map(r=>(r.edad===''||r.edad==='abc')?{...r,edad:String(med)}:r);
+  renderTable(s2,{fixed:[1],bad:[3]});
+  log(`Edad nula/inválida imputada con mediana (${med}). Fila con cliente vacío en cola.`,'warn');await sleep(1800);
+
+  setStep(3);
+  const s3=s2.filter(r=>r.cliente!=='').map(r=>{
+    const v=parseFloat(r.ingreso);
+    if(isNaN(v))return{...r,ingreso:'0.00'};
+    if(v<0)return{...r,ingreso:String(Math.abs(v)+'.00')};
+    return r;
+  });
+  renderTable(s3,{fixed:[1,2]});
+  log('Ingreso inválido corregido. Fila vacía eliminada. 5 filas.','ok');await sleep(1800);
+
+  setStep(4);
+  const cap=s=>s.split(' ').map(w=>w[0].toUpperCase()+w.slice(1).toLowerCase()).join(' ');
+  const s4=s3.map(r=>({...r,cliente:cap(r.cliente),region:r.region[0].toUpperCase()+r.region.slice(1).toLowerCase(),edad:parseInt(r.edad),ingreso:parseFloat(r.ingreso).toFixed(2)}));
+  renderTable(s4);
+  log('Texto normalizado, tipos casteados. Escribiendo a S3 capa limpia...','ok');await sleep(1400);
+
+  setStep(5);
+  log('Pipeline completado. 5 filas escritas en s3://bucket/clean/output.parquet','ok');
+  btn.disabled=false;btn.textContent='↺ Ejecutar de nuevo';running=false;
+}
+renderTable(raw,{bad:[1,3,4,5]});
+
+// CHART
+const ctx=document.getElementById('analysisChart').getContext('2d');
+new Chart(ctx,{
+  type:'bar',
+  data:{
+    labels:['Norte','Sur','Centro','Oriente','Poniente'],
+    datasets:[{
+      label:'Ingresos (USD)',
+      data:[48200,41600,37900,29400,23800],
+      backgroundColor:['rgba(62,207,178,0.7)','rgba(62,207,178,0.55)','rgba(139,124,246,0.6)','rgba(139,124,246,0.45)','rgba(62,207,178,0.35)'],
+      borderColor:['#3ecfb2','#3ecfb2','#8b7cf6','#8b7cf6','#3ecfb2'],
+      borderWidth:1,borderRadius:2
+    }]
+  },
+  options:{
+    responsive:true,
+    plugins:{
+      legend:{display:false},
+      tooltip:{
+        backgroundColor:'#161721',borderColor:'#2a2b3d',borderWidth:1,
+        titleColor:'#dde0ef',bodyColor:'#6e718a',
+        titleFont:{family:'JetBrains Mono',size:11},bodyFont:{family:'JetBrains Mono',size:11},
+        callbacks:{label:c=>` $${c.parsed.y.toLocaleString()}`}
+      }
+    },
+    scales:{
+      x:{grid:{color:'#1e1f2e'},ticks:{color:'#6e718a',font:{family:'JetBrains Mono',size:10}}},
+      y:{grid:{color:'#1e1f2e'},ticks:{color:'#6e718a',font:{family:'JetBrains Mono',size:10},callback:v=>'$'+(v/1000).toFixed(0)+'k'}}
+    }
+  }
+});
+
+// STACK
+const stack=[
+  {name:'AWS DataZone',level:92},{name:'Lake Formation',level:90},{name:'Data Mesh',level:88},
+  {name:'Python',level:88},{name:'S3',level:92},{name:'Lambda',level:87},
+  {name:'Glue',level:84},{name:'Athena',level:83},{name:'CloudFormation',level:85},
+  {name:'DynamoDB',level:80},{name:'SQS / SNS',level:80},{name:'Cognito',level:76},
+  {name:'GitHub Actions',level:80},{name:'SAP / Xtract U.',level:72},{name:'SQL',level:83},
+  {name:'IAM',level:84},{name:'CloudWatch',level:78},{name:'MSK / Kafka',level:60},
+];
+const g=document.getElementById('stackGrid');
+const lbl=n=>n>=85?'sólido':n>=75?'proficiente':'en uso';
+stack.forEach(s=>{
+  const el=document.createElement('div');
+  el.className='stack-item';
+  el.innerHTML=`<div class="si-name">${s.name}</div><div class="si-bar-wrap"><div class="si-bar" style="width:0%" data-w="${s.level}%"></div></div><div class="si-level">${lbl(s.level)}</div>`;
+  g.appendChild(el);
+});
+const barObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.querySelectorAll('.si-bar').forEach(b=>b.style.width=b.dataset.w);});
+},{threshold:0.3});
+barObs.observe(g);
+</script>
+</body>
+</html>
